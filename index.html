@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Құрылыс құралдары: генераторлар, сорғылар, жылытқыштар</title>
+<meta name="description" content="Генераторлар, сорғы станциялары, жылытқыштар және құрылыс құралдары. Тапсырыс WhatsApp арқылы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebe6;--card:#fff;--ink:#1d2226;--mute:#5d6469;--dark:#1d2226;--sign:#ffc400;--red:#e0322b;--line:#d8d5cd;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Roboto,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.price,.logo{font-family:"Roboto Condensed","Arial Narrow",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:env(safe-area-inset-top,0);transition:background .35s,box-shadow .35s}
+header.solid{background:rgba(29,34,38,.96);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.top{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{color:#fff;font-weight:700;font-size:20px;letter-spacing:.4px}
+.btn{display:inline-block;text-decoration:none;font-weight:500;border-radius:8px;padding:11px 18px;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn.y{background:var(--sign);color:#1b1b1b}
+.btn.y:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,196,0,.35)}
+.btn.o{border:2px solid #fff;color:#fff}
+.btn.o:hover{background:#fff;color:var(--dark)}
+
+/* hero */
+.hero{background:var(--dark);color:#fff;padding:96px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:40px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,0,.28),transparent 65%);animation:glow 6s ease-in-out infinite alternate}
+.hero .wrap{display:grid;gap:34px;align-items:center;position:relative}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding:120px 0 90px}}
+h1{font-size:clamp(40px,9vw,76px);line-height:1;margin:0 0 18px;font-weight:700}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.15s;color:var(--sign)}
+.lead{max-width:30em;color:#cfd4d7;font-size:18px;margin:0 0 26px;opacity:0;animation:fade .8s .5s forwards}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
+.stage{position:relative;opacity:0;animation:fade 1s .4s forwards}
+.stage .panel{background:#fff;border-radius:18px;padding:14px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.45);animation:float 5s ease-in-out infinite}
+.stage img{width:100%;display:block;border-radius:10px}
+.stage .tag{position:absolute;left:-6px;bottom:-14px;background:var(--red);color:#fff;font:700 20px "Roboto Condensed",sans-serif;padding:8px 16px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+
+/* caution tape */
+.tape{background:var(--sign);color:#1b1b1b;transform:rotate(-1.4deg);margin:-26px -20px 0;position:relative;z-index:2;overflow:hidden;border-top:6px solid;border-bottom:6px solid;border-image:repeating-linear-gradient(-45deg,#1d2226 0 14px,var(--sign) 14px 28px) 6}
+.tape div{display:flex;width:max-content;animation:run 26s linear infinite}
+.tape span{font:700 22px "Roboto Condensed",sans-serif;padding:10px 0;white-space:nowrap}
+.tape i{font-style:normal;margin:0 22px}
+
+/* catalog */
+section{padding:64px 0 10px}
+h2{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
+.tabs button{flex:none;border:2px solid var(--dark);background:transparent;color:var(--ink);font:500 15px Roboto,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-pressed=true]{background:var(--dark);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:10px 0 40px;transition:opacity .18s,transform .18s}
+.grid.out{opacity:0;transform:translateY(10px)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(29,34,38,.18)}
+.ph{overflow:hidden;background:#f4f3ef}
+.ph img{width:100%;aspect-ratio:1;object-fit:contain;display:block;transition:transform .5s var(--ease)}
+.card:hover .ph img{transform:scale(1.07)}
+.body{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}
+h3{font-size:19px;line-height:1.15;margin:0;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:0}
+.price{margin-top:auto;font-size:23px;font-weight:700;background:var(--sign);align-self:flex-start;padding:2px 10px;border-radius:6px;transition:transform .3s var(--ease)}
+.card:hover .price{transform:rotate(-2deg) scale(1.05)}
+.price.ask{font-size:15px;font-weight:600;background:#e7e5df;color:var(--mute)}
+.buy{display:block;text-align:center;text-decoration:none;background:var(--dark);color:#fff;font-weight:500;padding:11px;border-radius:8px;transition:background .25s}
+.buy::after{content:" ›";display:inline-block;transition:transform .25s}
+.buy:hover{background:var(--red)}
+.buy:hover::after{transform:translateX(5px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* why */
+.why{display:grid;gap:14px;padding:10px 0 40px}
+@media(min-width:760px){.why{grid-template-columns:repeat(3,1fr)}}
+.why div{background:var(--dark);color:#fff;border-radius:14px;padding:22px;border-left:8px solid var(--sign)}
+.why h3{font-size:24px;margin-bottom:6px;color:var(--sign)}
+.why p{margin:0;color:#cfd4d7}
+
+/* final cta */
+.final{background:var(--sign);padding:54px 0;text-align:center;margin-top:20px}
+.final h2{margin-bottom:16px}
+.final .btn{background:var(--dark);color:#fff;font-size:18px;padding:15px 28px}
+.final .btn:hover{background:var(--red);transform:scale(1.05)}
+footer{background:var(--dark);color:#aab0b4;padding:20px 0;font-size:14px;text-align:center}
+
+/* floating whatsapp */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:30;background:#25d366;color:#0b2a14;font-weight:500;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+
+@keyframes up{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes float{50%{transform:rotate(1.5deg) translateY(-12px)}}
+@keyframes glow{to{transform:scale(1.25);opacity:.7}}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 16px rgba(37,211,102,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ln>span,.lead,.ctas,.stage{transform:none;opacity:1}.reveal{opacity:1;transform:none}}
+</style>
+<script>
+/* TikTok pixel: ID-ді осы жерге қойыңыз (TikTok Ads Manager > Events > Web events) */
+var PIXEL_ID="PIXEL_ID_ОСЫНДА";
+if(PIXEL_ID.indexOf("ОСЫНДА")<0){
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alert","pause","resume"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(PIXEL_ID);ttq.page()}(window,document,"ttq");
+}
+</script>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap top">
+    <div class="logo">ҚҰРАЛ-ЖАБДЫҚ</div>
+    <a class="btn y" href="#" data-wa="Сәлем! Құралдар туралы сұрағым бар">WhatsApp</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="ln"><span>Электр өшсе де,</span></span><span class="ln"><span>жұмыс тоқтамасын</span></span></h1>
+      <p class="lead">Генераторлар, сорғы станциялары, жылытқыштар және құрылыс құралдары. Бағасы ашық, тапсырыс бір басумен WhatsApp-та.</p>
+      <div class="ctas">
+        <a class="btn y" href="#catalog">Каталогты көру</a>
+        <a class="btn o" href="#" data-wa="Сәлем! Генератор таңдауға көмектесіңізші">Генератор таңдау</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="panel"><img id="heroimg" alt="Бензин генератор GG-7500 ATS"></div>
+      <div class="tag">250 000 ₸</div>
+    </div>
+  </div>
+</div>
+
+<div class="tape"><div id="tape"></div></div>
+
+<main class="wrap">
+  <section id="catalog">
+    <h2>Каталог</h2>
+    <p class="sub">Санатты таңдап, керек тауарды бірден тапсырыс беріңіз.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Санат"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Неге осы жерден алған ыңғайлы</h2>
+    <div class="why" style="margin-top:18px">
+      <div class="reveal"><h3>Баға көрініп тұр</h3><p>Әр тауардың бағасы карточкасында жазулы. Сұрап әуре болмайсыз.</p></div>
+      <div class="reveal" style="transition-delay:.1s"><h3>Нақты фото</h3><p>Тауардың өз суреті. Не көрсеңіз, соны аласыз.</p></div>
+      <div class="reveal" style="transition-delay:.2s"><h3>Бір басу</h3><p>"Тапсырыс беру" батырмасы WhatsApp-та дайын хабарламамен ашылады.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="final">
+  <div class="wrap reveal">
+    <h2>Қайсысын таңдарыңды білмейсің бе?</h2>
+    <a class="btn" href="#" data-wa="Сәлем! Қандай тауар керек екенін таңдай алмай тұрмын">Бізге жазыңыз</a>
+  </div>
+</div>
+<footer>Тапсырыс беру: WhatsApp арқылы</footer>
+<a class="fab" href="#" data-wa="Сәлем! Тапсырыс бергім келеді">WhatsApp</a>
+
+<script>
+var IMG={};
+function im(k){return IMG[k]||k+".jpg"}
+var PHONE="77056438284";
+var SITE=""; /* сайт GitHub-та ашылғанда осында мекенжайын жазыңыз, соңында / болсын: https://аккаунт.github.io/репо/ */ /* өз нөміріңізді осында жазыңыз: 7 және 10 сан, плюссыз */
+var CATS=["Барлығы","Генераторлар","Сорғылар","Жылытқыш","Құралдар"];
+/* Баға: сан немесе null (бағасы жоқ болса). Жаңа тауар қосу үшін бір жол қосыңыз. */
+var P=[
+ {n:"ATS автоматты қосқыш блогы",img:"ats",c:"Генераторлар",p:56000},
+ {n:"Бензин генератор Бг3000 / Бг3500",img:"bg3000",c:"Генераторлар",p:85000,t:"Стартермен, AVR, 220 В"},
+ {n:"Инверторлы генератор IG-2000",img:"ig2000",c:"Генераторлар",p:null},
+ {n:"Инверторлы генератор IG-3500E",img:"ig3500",c:"Генераторлар",p:null},
+ {n:"Инверторлы генератор IG-6500 ATS",img:"ig6500",c:"Генераторлар",p:null},
+ {n:"Бензин генератор GG-7500 ATS",img:"gg7500",c:"Генераторлар",p:250000,t:"7500 Вт"},
+ {n:"Бензин генератор GG-8500 ATS",img:"gg8500",c:"Генераторлар",p:270000,t:"8500 Вт"},
+ {n:"Сорғы станциясы JET 100+24",img:"jet",c:"Сорғылар",p:45000,t:"1500 Вт, бак 24 л, 12 ай кепілдік"},
+ {n:"Өздігінен сорғыш сорғы PW",img:"pw",c:"Сорғылар",p:20000},
+ {n:"Дизель жылытқыш",img:"heater",c:"Жылытқыш",p:75000,from:true,t:"Бағасы қуатына қарай"},
+ {n:"Электр ара 16\"",img:"esaw",c:"Құралдар",p:19000},
+ {n:"Бензин үрлегіш GB 5800",img:"blower",c:"Құралдар",p:35000},
+ {n:"Қол плиткорезі МТС-1200",img:"tile",c:"Құралдар",p:50000,t:"12 ай кепілдік"},
+ {n:"Арқа бүріккіш (опрыскиватель)",img:"sprayer",c:"Құралдар",p:85000},
+ {n:"Жылыжайға лебедка",img:"winch",c:"Құралдар",p:null}
+];
+function fmt(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")}
+function msg(x){var m=x.p?x.n+": "+fmt(x.p).replace(/\u00a0/g," ")+(x.from?" ₸-дан":"")+" алғым келеді":x.n+": бағасын білгім келеді";return SITE?m+"\n"+SITE+x.img+".jpg":m}
+function wa(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)}
+function track(n){try{if(window.ttq)ttq.track("Contact",{content_name:n})}catch(e){}}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
+function watch(el){if(io)io.observe(el);else el.classList.add("in")}
+function draw(cat){
+  var g=document.getElementById("grid");g.innerHTML="";
+  P.filter(function(x){return cat==="Барлығы"||x.c===cat}).forEach(function(x,i){
+    var pr=x.p?'<div class="price">'+fmt(x.p)+' ₸'+(x.from?"-дан":"")+'</div>':'<div class="price ask">Бағасын сұраңыз</div>';
+    var a=document.createElement("article");a.className="card reveal";a.style.transitionDelay=(i%3)*.08+"s";
+    a.innerHTML='<div class="ph"><img loading="lazy" src="'+im(x.img)+'" alt="'+x.n+'"></div><div class="body"><h3>'+x.n+'</h3>'+(x.t?'<p class="note">'+x.t+'</p>':'')+pr+'<a class="buy" href="'+wa(msg(x))+'" target="_blank" rel="noopener" data-n="'+x.n+'">Тапсырыс беру</a></div>';
+    g.appendChild(a);watch(a);
+  });
+}
+function show(cat){var g=document.getElementById("grid");g.classList.add("out");setTimeout(function(){draw(cat);g.classList.remove("out")},180)}
+(function(){
+  var t=document.getElementById("tabs");
+  CATS.forEach(function(c,i){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",i===0);
+    b.onclick=function(){[].forEach.call(t.children,function(e){e.setAttribute("aria-pressed",e===b)});show(c)};t.appendChild(b)});
+  document.getElementById("heroimg").src=im("gg7500");
+  var w=["Генераторлар","Сорғы станциялары","Жылытқыштар","Құрылыс құралдары"],s="";
+  for(var k=0;k<4;k++)w.forEach(function(x){s+="<span>"+x+"</span><span><i>◆</i></span>"});
+  document.getElementById("tape").innerHTML=s;
+  document.querySelectorAll(".reveal").forEach(watch);
+  var hd=document.getElementById("hd");
+  function sc(){hd.classList.toggle("solid",window.scrollY>30)}addEventListener("scroll",sc,{passive:true});sc();
+  draw("Барлығы");
+})();
+document.addEventListener("click",function(e){
+  var a=e.target.closest("a");if(!a)return;
+  if(a.dataset.wa){e.preventDefault();track("WhatsApp");window.open(wa(a.dataset.wa),"_blank")}
+  else if(a.dataset.n){track(a.dataset.n)}
+});
+</script>
+</body>
+</html>
